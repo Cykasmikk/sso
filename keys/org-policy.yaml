@@ -1,0 +1,4 @@
+name: organizations/413382473775/policies/iam.managed.disableServiceAccountKeyCreation
+spec:
+  rules:
+    - enforce: false

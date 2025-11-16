@@ -1,0 +1,8 @@
+# Sensitive Google service account keys
+keys/awssync-*.json
+.terraform/
+.terraform.lock.hcl
+terraform.tfstate
+terraform.tfstate.*
+*.tfvars
+aws/

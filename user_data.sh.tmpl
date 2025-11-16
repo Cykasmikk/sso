@@ -1,0 +1,55 @@
+#!/bin/bash
+set -euxo pipefail
+
+export DEBIAN_FRONTEND=noninteractive
+
+apt-get update
+apt-get install -y wget gpg gpg-agent tar ubuntu-desktop-minimal pulseaudio-utils nvidia-driver-535
+
+nvidia-xconfig --preserve-busid --enable-all-gpus --allow-empty-initial-configuration
+
+DCV_TMP_DIR=$(mktemp -d)
+pushd "$DCV_TMP_DIR"
+
+wget -q https://d1uj6qtbmh3dt5.cloudfront.net/NICE-GPG-KEY
+gpg --dearmor -o nice-dcv.gpg NICE-GPG-KEY
+
+wget -q https://d1uj6qtbmh3dt5.cloudfront.net/nice-dcv-ubuntu2204-x86_64.tgz
+tar -xzf nice-dcv-ubuntu2204-x86_64.tgz
+cd nice-dcv-*-ubuntu2204-x86_64
+
+apt-get install -y ./nice-dcv-server_*_amd64.ubuntu2204.deb ./nice-dcv-web-viewer_*_amd64.ubuntu2204.deb ./nice-xdcv_*_amd64.ubuntu2204.deb ./nice-dcv-gl_*_amd64.ubuntu2204.deb
+
+/usr/lib/dcv/dcvlicense -accept
+
+cat <<'EOF' >/etc/dcv/dcv.conf
+[license]
+accept = true
+
+[session-management]
+create-session = true
+session-owner = ubuntu
+session = ubuntu-desktop
+
+[connectivity]
+enable-quic-frontend = true
+quic-listen-endpoints = ['0.0.0.0', '::']
+quic-port = 8443
+
+[display]
+target-fps = 0
+grabber-target-fps = 0
+max-compressor-threads = 8
+max-head-resolution = (2560, 1440)
+EOF
+
+popd
+rm -rf "$DCV_TMP_DIR"
+
+systemctl enable --now dcvserver
+
+sleep 5
+dcv create-session --type virtual --owner ubuntu ubuntu-desktop || true
+
+echo "ubuntu:${ubuntu_password}" | chpasswd
+passwd -x 30 ubuntu

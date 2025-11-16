@@ -1,0 +1,302 @@
+{
+    "ApplicationId": "arn:aws:serverlessrepo:us-east-2:004480582608:applications/SSOSync",
+    "Author": "Sebastian Doell",
+    "CreationTime": "2022-05-24T20:15:47.064Z",
+    "Description": "Helping you populate AWS SSO directly with your Google Apps users.",
+    "HomePageUrl": "https://github.com/awslabs/ssosync",
+    "IsVerifiedAuthor": false,
+    "Labels": [
+        "serverless",
+        "sso",
+        "lambda",
+        "scim"
+    ],
+    "LicenseUrl": "https://awsserverlessrepo-applications-j2l6008gxpbq.s3.us-east-2.amazonaws.com/004480582608/SSOSync/84259dc7-a11f-4c97-9006-da47c4eee6ad/assets/license.txt?X-Amz-Security-Token=IQoJb3JpZ2luX2VjEC8aCXVzLWVhc3QtMSJHMEUCIQDIo7iAnFF2MEKfJTjA6omnNCG7DFhun%2BUJfST4JQDgZAIgElxS110Nw1TfC03PWAlXwcK1bvs7l1mHmBLX70Hjs9MqsAMI9%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARACGgwwNjYyNDI0Njg2NTQiDOkZ0gXTyYrJK1mnyiqEA%2F5%2Fo9awYbavIUSkx3WXTsbtxewJRbX19mT45Tcm%2FrqmjEMvjWqy8%2FL9HuGM8FBkrocZu%2BHCl%2FI4XNWfWs1fCm%2BpOb7k4fhbGvbtZgFFDmW3QvAKQQ5in9cAsuDcYjt8kR3g2V5%2FHYnzts1VjO3KIRQ6VvYmICH6rEvwaiQwC76Z%2FLwYFlpgKd3CznaB%2F2JYfB09HLiXeOD3E9184%2BxcBJJU4Z0c%2FeuBMAZ2lWK1py4Qp0zMwvDAS%2F6ruGWHMj5vl2dCR%2BEuXVEXBPVEQU5%2BT9UZ0uFQGtNVTNMgPNpGJitv9zf0DdrRzbvwHMIEf7Pn%2BsAF%2BMQ3uV24GmtKp21XtVCIlfB5FVMTvn3lK1IgHudJ9FR%2FdDb%2FuHfuB%2FeDvmtyq3Upwe3wGICuS28vrGnX5vlvrzVCutlEw758NKEqqC6q8kSj2n92S3E2myxrZqlwbzH5sH%2BW%2B%2BC031TYBPVmRTi4Osumyi0XtAI%2Ftjd1RVTks81qBfeSKa2LUlb2pkrDqhfd4cUw6KXEyAY6nQF1%2B9CJhzZv2SxAgCLbMzczxLLKU2XFgbS5m69A0eAyzJlGev5MSajpiAlg2Nxe2a8y0JLeTyX9QUlPOiViRwqB6Ch6HAeQV1ybG5KbrNfiq%2F0oT4UkHHNJ01kvVK33GMfqTg2AcNqlbugN%2B2%2B5Yeer4GnI8J5a%2BdGwiKAOdrqKSiRo0JogABjulEcj5vHCx7VYet0jv9WKtuVcTqTT&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20251109T230306Z&X-Amz-SignedHeaders=host&X-Amz-Expires=1799&X-Amz-Credential=ASIAQ63C33MXBKWOAPDT%2F20251109%2Fus-east-2%2Fs3%2Faws4_request&X-Amz-Signature=d7dcf0657596f72e109eb94436660948858f483a56c8ea026356b188b671cece",
+    "Name": "SSOSync",
+    "ReadmeUrl": "https://awsserverlessrepo-applications-j2l6008gxpbq.s3.us-east-2.amazonaws.com/004480582608/SSOSync/84259dc7-a11f-4c97-9006-da47c4eee6ad/assets/readme.md?X-Amz-Security-Token=IQoJb3JpZ2luX2VjEC8aCXVzLWVhc3QtMSJHMEUCIQDIo7iAnFF2MEKfJTjA6omnNCG7DFhun%2BUJfST4JQDgZAIgElxS110Nw1TfC03PWAlXwcK1bvs7l1mHmBLX70Hjs9MqsAMI9%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARACGgwwNjYyNDI0Njg2NTQiDOkZ0gXTyYrJK1mnyiqEA%2F5%2Fo9awYbavIUSkx3WXTsbtxewJRbX19mT45Tcm%2FrqmjEMvjWqy8%2FL9HuGM8FBkrocZu%2BHCl%2FI4XNWfWs1fCm%2BpOb7k4fhbGvbtZgFFDmW3QvAKQQ5in9cAsuDcYjt8kR3g2V5%2FHYnzts1VjO3KIRQ6VvYmICH6rEvwaiQwC76Z%2FLwYFlpgKd3CznaB%2F2JYfB09HLiXeOD3E9184%2BxcBJJU4Z0c%2FeuBMAZ2lWK1py4Qp0zMwvDAS%2F6ruGWHMj5vl2dCR%2BEuXVEXBPVEQU5%2BT9UZ0uFQGtNVTNMgPNpGJitv9zf0DdrRzbvwHMIEf7Pn%2BsAF%2BMQ3uV24GmtKp21XtVCIlfB5FVMTvn3lK1IgHudJ9FR%2FdDb%2FuHfuB%2FeDvmtyq3Upwe3wGICuS28vrGnX5vlvrzVCutlEw758NKEqqC6q8kSj2n92S3E2myxrZqlwbzH5sH%2BW%2B%2BC031TYBPVmRTi4Osumyi0XtAI%2Ftjd1RVTks81qBfeSKa2LUlb2pkrDqhfd4cUw6KXEyAY6nQF1%2B9CJhzZv2SxAgCLbMzczxLLKU2XFgbS5m69A0eAyzJlGev5MSajpiAlg2Nxe2a8y0JLeTyX9QUlPOiViRwqB6Ch6HAeQV1ybG5KbrNfiq%2F0oT4UkHHNJ01kvVK33GMfqTg2AcNqlbugN%2B2%2B5Yeer4GnI8J5a%2BdGwiKAOdrqKSiRo0JogABjulEcj5vHCx7VYet0jv9WKtuVcTqTT&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20251109T230306Z&X-Amz-SignedHeaders=host&X-Amz-Expires=1800&X-Amz-Credential=ASIAQ63C33MXBKWOAPDT%2F20251109%2Fus-east-2%2Fs3%2Faws4_request&X-Amz-Signature=7a290724103fedffd535650df39dbf3c9fca03423195c85f23951818f827fb05",
+    "SpdxLicenseId": "Apache-2.0",
+    "Version": {
+        "ApplicationId": "arn:aws:serverlessrepo:us-east-2:004480582608:applications/SSOSync",
+        "CreationTime": "2025-10-27T10:08:04.644536Z",
+        "ParameterDefinitions": [
+            {
+                "AllowedPattern": "(?!.*\\s)|(\\d{12})|(arn:aws:secretsmanager:((us(-gov)?|ap|ca|cn|eu|sa)-(central|(north|south)?(east|west)?)-\\d):[0-9]{8,12}:secret:[a-zA-Z0-9/_+=.@-]{1,512})(,arn:aws:secretsmanager:((us(-gov)?|ap|ca|cn|eu|sa)-(central|(north|south)?(east|west)?)-\\d):[0-9]{8,12}:secret:[a-zA-Z0-9/_+=.@-]{1,512}){5}(,arn:aws:kms:((us(-gov)?|ap|ca|cn|eu|sa)-(central|(north|south)?(east|west)?)-\\d):[0-9]{12}:key/[a-zA-Z0-9/_+=.@-]{1,512})?",
+                "DefaultValue": "",
+                "Description": "[App for cross-account] this is the AppConfig from the ouputs of the Secrets for cross-account stack.\n[Secrets for cross-account] this is the AWS account id into which you will be deploying the SSOSync app?\n",
+                "Name": "CrossStackConfig",
+                "ReferencedByResources": [
+                    "SSOSyncRoleLocal",
+                    "SSOSyncRoleLocal",
+                    "SSOSyncRoleLocal",
+                    "SSOSyncRoleLocal",
+                    "SSOSyncRoleLocal",
+                    "SSOSyncRoleLocal",
+                    "SSOSyncRoleRemote",
+                    "SSOSyncRoleRemote",
+                    "SSOSyncRoleRemote",
+                    "SSOSyncRoleRemote",
+                    "SSOSyncRoleRemote",
+                    "SSOSyncRoleRemote",
+                    "SSOSyncRoleRemote",
+                    "SSOSyncFunction",
+                    "SSOSyncFunction",
+                    "SSOSyncFunction",
+                    "SSOSyncFunction",
+                    "SSOSyncFunction",
+                    "SSOSyncFunction"
+                ],
+                "Type": "String"
+            },
+            {
+                "AllowedValues": [
+                    "App + secrets",
+                    "App only",
+                    "App for cross-account",
+                    "Secrets only",
+                    "Secrets for cross-account"
+                ],
+                "DefaultValue": "App + secrets",
+                "Description": "App + secrets (default); you provide the values for the secrets and the everything is setup.\nApp only; Deploys the app and to use the secrets you provide the arn for, that exist in this account.\nApp for cross-account; Deploys the app and to use the secrets you provide the arn for, also requires details of the KMS key used to encrypt them.\nSecrets only; Just creates the secrets.\nSecrets for cross-account; Just creates the secrets, and encrypts them with a KMS key and share them with the target account.\n",
+                "Name": "DeployPattern",
+                "Type": "String"
+            },
+            {
+                "AllowedValues": [
+                    "live",
+                    "dry-run"
+                ],
+                "DefaultValue": "live",
+                "Description": "Enabled Dry Run, means the lambda will execute highlighting the changes it would make to the Identity Store, will not making any changes.\n",
+                "Name": "DryRun",
+                "Type": "String"
+            },
+            {
+                "AllowedPattern": "(?!.*\\s)|[a-zA-Z0-9-_]{1,140}",
+                "DefaultValue": "",
+                "Description": "[optional] Specify the name you want to us for this deployment, if you want to trigger SSOSync as part of a pipeline or other automation this will ensure a consistent arn to call. leave empty for default behaviour.\n",
+                "Name": "FunctionName",
+                "ReferencedByResources": [
+                    "SSOSyncFunction"
+                ],
+                "Type": "String"
+            },
+            {
+                "AllowedPattern": "(?!.*\\s)|(([a-zA-Z0-9.+=_-]{0,61})@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*)",
+                "DefaultValue": "",
+                "Description": "Google Admin email\n",
+                "Name": "GoogleAdminEmail",
+                "NoEcho": true,
+                "ReferencedByResources": [
+                    "SecretGoogleAdminEmail"
+                ],
+                "Type": "String"
+            },
+            {
+                "AllowedPattern": "(?!.*\\s)|(\\{(\\s)*(\".*\")(\\s)*:(\\s)*(\".*\")(\\s)*\\})",
+                "DefaultValue": "",
+                "Description": "Credentials to log into Google (content of credentials.json)\n",
+                "Name": "GoogleCredentials",
+                "NoEcho": true,
+                "ReferencedByResources": [
+                    "SecretGoogleCredentials"
+                ],
+                "Type": "String"
+            },
+            {
+                "AllowedPattern": "(?!.*\\s)|(\\*)|((((name|Name|NAME)((:[a-zA-Z0-9\\-_ ]{1,64}\\*)|(=[a-zA-Z0-9\\-_ ]{1,64})))|((email|Email|EMAIL)((:[a-zA-Z0-9.\\-_]{1,64}\\*)|(=([a-zA-Z0-9.\\-_]{1,64})@([a-zA-Z0-9.\\-]{5,260})))))(,(((name|Name|NAME)((:[a-zA-Z0-9\\-_ ]{1,64}\\*)|(=[a-zA-Z0-9\\-_ ]{1,64})))|((email|Email|EMAIL)((:[a-zA-Z0-9.\\-_]{1,64}\\*)|(=([a-zA-Z0-9.\\-_]{1,64})@([a-zA-Z0-9.\\-]{5,260}))))))*)",
+                "DefaultValue": "*",
+                "Description": "[optional] Google Workspace Groups filter query parameter, a simple '*' denotes sync all groups (and any users that are members of those groups). example: 'name:Admin*,email:aws-*', 'name=Admins' or '*' see: https://developers.google.com/admin-sdk/directory/v1/guides/search-groups, if left empty no groups will be selected.\n",
+                "Name": "GoogleGroupMatch",
+                "ReferencedByResources": [
+                    "SSOSyncFunction"
+                ],
+                "Type": "String"
+            },
+            {
+                "AllowedPattern": "(?!.*\\s)|(\\*)|((((name|Name|NAME)((:[a-zA-Z0-9\\-_ ]{1,64}\\*)|(=[a-zA-Z0-9\\-_ ]{1,64})))|((email|Email|EMAIL)((:[a-zA-Z0-9.\\-_]{1,64}\\*)|(=([a-zA-Z0-9.\\-_]{1,64})@([a-zA-Z0-9.\\-]{5,260})))))(,(((name|Name|NAME)((:[a-zA-Z0-9\\-_ ]{1,64}\\*)|(=[a-zA-Z0-9\\-_ ]{1,64})))|((email|Email|EMAIL)((:[a-zA-Z0-9.\\-_]{1,64}\\*)|(=([a-zA-Z0-9.\\-_]{1,64})@([a-zA-Z0-9.\\-]{5,260}))))))*)",
+                "DefaultValue": "",
+                "Description": "[optional] Google Workspace Users filter query parameter, a simple '*' denotes sync all users in the directory. example: 'name:John*,email:admin*', '*' or name=John Doe,email:admin*' see: https://developers.google.com/admin-sdk/directory/v1/guides/search-users, if left empty no users will be selected but if a pattern has been set for GroupMatch users that are members of the groups it matches will still be selected.\n",
+                "Name": "GoogleUserMatch",
+                "ReferencedByResources": [
+                    "SSOSyncFunction"
+                ],
+                "Type": "String"
+            },
+            {
+                "AllowedPattern": "(?!.*\\s)|d-[1-z0-9]{10}",
+                "DefaultValue": "",
+                "Description": "Identifier of Identity Store in AWS IAM Identity Center\n",
+                "Name": "IdentityStoreID",
+                "ReferencedByResources": [
+                    "SecretIdentityStoreID"
+                ],
+                "Type": "String"
+            },
+            {
+                "AllowedPattern": "(?!.*\\s)|((([a-zA-Z0-9.\\-_]{1,64})@([a-zA-Z0-9.\\-]{5,260}))(,(([a-zA-Z0-9.\\-_]{1,64})@([a-zA-Z0-9.\\-]{5,260})))*)",
+                "DefaultValue": "",
+                "Description": "[optional] Ignore these Google Workspace groups, leave empty if not required\n",
+                "Name": "IgnoreGroups",
+                "ReferencedByResources": [
+                    "SSOSyncFunction"
+                ],
+                "Type": "String"
+            },
+            {
+                "AllowedPattern": "(?!.*\\s)|((([a-zA-Z0-9.\\-_]{1,64})@([a-zA-Z0-9.\\-]{5,260}))(,(([a-zA-Z0-9.\\-_]{1,64})@([a-zA-Z0-9.\\-]{5,260})))*)",
+                "DefaultValue": "",
+                "Description": "[optional] Ignore these Google Workspace users, leave empty if not required\n",
+                "Name": "IgnoreUsers",
+                "ReferencedByResources": [
+                    "SSOSyncFunction"
+                ],
+                "Type": "String"
+            },
+            {
+                "AllowedPattern": "(?!.*\\s)|((([a-zA-Z0-9.\\-_]{1,64})@([a-zA-Z0-9.\\-]{5,260}))(,(([a-zA-Z0-9.\\-_]{1,64})@([a-zA-Z0-9.\\-]{5,260})))*)",
+                "DefaultValue": "",
+                "Description": "[optional] Include only these Google Workspace groups, leave empty if not required. (Only applicable for SyncMethod user_groups)\n",
+                "Name": "IncludeGroups",
+                "ReferencedByResources": [
+                    "SSOSyncFunction"
+                ],
+                "Type": "String"
+            },
+            {
+                "AllowedValues": [
+                    "json",
+                    "text"
+                ],
+                "DefaultValue": "json",
+                "Description": "[required] Log format for Lambda function logging\n",
+                "Name": "LogFormat",
+                "ReferencedByResources": [
+                    "SSOSyncFunction"
+                ],
+                "Type": "String"
+            },
+            {
+                "AllowedValues": [
+                    "panic",
+                    "fatal",
+                    "error",
+                    "warn",
+                    "info",
+                    "debug",
+                    "trace"
+                ],
+                "DefaultValue": "warn",
+                "Description": "[required] Log level for Lambda function logging\n",
+                "Name": "LogLevel",
+                "ReferencedByResources": [
+                    "SSOSyncFunction"
+                ],
+                "Type": "String"
+            },
+            {
+                "DefaultValue": "128",
+                "Description": "[required] the amount of RAM allocated to the function, within range 128-10240MB. default is 128MB.\n",
+                "MaxValue": 10240,
+                "MinValue": 128,
+                "Name": "MemorySize",
+                "ReferencedByResources": [
+                    "SSOSyncFunction"
+                ],
+                "Type": "Number"
+            },
+            {
+                "AllowedPattern": "(?!.*\\s)|(^\\/$)|(\\/[a-zA-Z0-9_\\/\\- ]{1,50})(?:(,\\/[a-zA-Z0-9_\\/\\- ]{1,50}))*",
+                "DefaultValue": "/",
+                "Description": "To reduce the volume of apis, ssosync precaches the users and groups from the Google directory. If you directory is large >10,000 users, you may wish to limit the organizational units that are precached. The default is the whole directory '/'. The parameter accpets a comma separate list of OrgUnitPaths, /OU1,/OU2/OU 3 in this example all users within the tree of /OU1 and /OU2/OU 3 would be precached but not from /OU2 itself. Precaching can be disable by leaving the field empty.\n",
+                "Name": "PrecacheOrgUnits",
+                "ReferencedByResources": [
+                    "SSOSyncFunction"
+                ],
+                "Type": "String"
+            },
+            {
+                "AllowedPattern": "(?!.*\\s)|(us(-gov)?|ap|ca|cn|eu|sa)-(central|(north|south)?(east|west)?)-\\d",
+                "DefaultValue": "",
+                "Description": "AWS Region where AWS IAM Identity Center is enabled\n",
+                "Name": "Region",
+                "ReferencedByResources": [
+                    "SecretRegion"
+                ],
+                "Type": "String"
+            },
+            {
+                "AllowedPattern": "(?!.*\\s)|([0-9a-zA-Z/=+-\\\\]{500,620})",
+                "DefaultValue": "",
+                "Description": "AWS IAM Identity Center - SCIM AccessToken\n",
+                "Name": "SCIMEndpointAccessToken",
+                "NoEcho": true,
+                "ReferencedByResources": [
+                    "SecretSCIMAccessToken"
+                ],
+                "Type": "String"
+            },
+            {
+                "AllowedPattern": "(?!.*\\s)|(https://scim.(us(-gov)?|ap|ca|cn|eu|sa)-(central|(north|south)?(east|west)?)-([0-9]{1}).amazonaws.com/([A-Za-z0-9]{11})-([A-Za-z0-9]{4})-([A-Za-z0-9]{4})-([A-Za-z0-9]{4})-([A-Za-z0-9]{12})/scim/v2/?)",
+                "DefaultValue": "",
+                "Description": "AWS IAM Identity Center - SCIM Endpoint Url\n",
+                "Name": "SCIMEndpointUrl",
+                "ReferencedByResources": [
+                    "SecretSCIMEndpoint"
+                ],
+                "Type": "String"
+            },
+            {
+                "AllowedPattern": "(?!.*\\s)|rate\\(\\d{1,3} (minutes|hours|days)\\)|(cron\\((([0-9]|[1-5][0-9]|60)|\\d\\/([0-9]|[1-5][0-9]|60)|\\*) (([0-9]|[1][0-9]|[2][0-3])|(\\d\\/([0-9]|[1][0-9]|[2][0-3]))|(([0-9]|[1][0-9]|[2][0-3])-([0-9]|[1][0-9]|[2][0-3]))|\\*) (([1-9]|[1-2][0-9]|[3][0-1])|\\d\\/([1-9]|[1-2][0-9]|[3][0-1])|[1-5]W|L|\\*|\\?) (([1-9]|[1][1-2])|(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)|((JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV)-(FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC))|(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV)(,(FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)){0,11}|\\d\\/([0-9]|[1][0-2])|\\?|\\*) ((MON|TUE|WED|THU|FRI|SAT|SUN)|(MON|TUE|WED|THU|FRI|SAT)-(TUE|WED|THU|FRI|SAT|SUN)|(MON|TUE|WED|THU|FRI|SAT)(,(TUE|WED|THU|FRI|SAT|SUN)){0,6}|[1-7]L|[1-7]#[1-5]|\\?|\\*) ((19[7-9][0-9]|2[0-1]\\d\\d)|(19[7-9][0-9]|2[0-1]\\d\\d)-(19[7-9][0-9]|2[0-1]\\d\\d)|(19[7-9][0-9]|2[0-1]\\d\\d)(,(19[7-9][0-9]|2[0-1]\\d\\d))*|\\*)\\))",
+                "DefaultValue": "rate(15 minutes)",
+                "Description": "[optional] Schedule for trigger the execution of ssosync (see CloudWatch schedule expressions), leave empty if you want to trigger execution by another method such as AWS CodePipeline.\n",
+                "Name": "ScheduleExpression",
+                "ReferencedByResources": [
+                    "SSOSyncFunction"
+                ],
+                "Type": "String"
+            },
+            {
+                "AllowedValues": [
+                    "groups",
+                    "users_groups"
+                ],
+                "DefaultValue": "groups",
+                "Description": "Sync method to use",
+                "Name": "SyncMethod",
+                "ReferencedByResources": [
+                    "SSOSyncFunction"
+                ],
+                "Type": "String"
+            },
+            {
+                "AllowedValues": [
+                    "ignore",
+                    "sync"
+                ],
+                "DefaultValue": "ignore",
+                "Description": "If enabled suspended users that match either the GoogleUserMatch or GoogleGroupMatch criteria they will be replicated.\n",
+                "Name": "SyncSuspended",
+                "Type": "String"
+            },
+            {
+                "DefaultValue": "300",
+                "Description": "[required] Timeout for the Lambda function\n",
+                "MaxValue": 900,
+                "MinValue": 1,
+                "Name": "TimeOut",
+                "ReferencedByResources": [
+                    "SSOSyncFunction"
+                ],
+                "Type": "Number"
+            }
+        ],
+        "RequiredCapabilities": [
+            "CAPABILITY_NAMED_IAM",
+            "CAPABILITY_RESOURCE_POLICY"
+        ],
+        "ResourcesSupported": true,
+        "SemanticVersion": "2.3.5",
+        "SourceCodeUrl": "https://github.com/awslabs/ssosync",
+        "TemplateUrl": "https://awsserverlessrepo-applications-j2l6008gxpbq.s3.us-east-2.amazonaws.com/004480582608/SSOSync/84259dc7-a11f-4c97-9006-da47c4eee6ad/2.3.5/transformed-template.yaml?X-Amz-Security-Token=IQoJb3JpZ2luX2VjEC8aCXVzLWVhc3QtMSJHMEUCIQDIo7iAnFF2MEKfJTjA6omnNCG7DFhun%2BUJfST4JQDgZAIgElxS110Nw1TfC03PWAlXwcK1bvs7l1mHmBLX70Hjs9MqsAMI9%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARACGgwwNjYyNDI0Njg2NTQiDOkZ0gXTyYrJK1mnyiqEA%2F5%2Fo9awYbavIUSkx3WXTsbtxewJRbX19mT45Tcm%2FrqmjEMvjWqy8%2FL9HuGM8FBkrocZu%2BHCl%2FI4XNWfWs1fCm%2BpOb7k4fhbGvbtZgFFDmW3QvAKQQ5in9cAsuDcYjt8kR3g2V5%2FHYnzts1VjO3KIRQ6VvYmICH6rEvwaiQwC76Z%2FLwYFlpgKd3CznaB%2F2JYfB09HLiXeOD3E9184%2BxcBJJU4Z0c%2FeuBMAZ2lWK1py4Qp0zMwvDAS%2F6ruGWHMj5vl2dCR%2BEuXVEXBPVEQU5%2BT9UZ0uFQGtNVTNMgPNpGJitv9zf0DdrRzbvwHMIEf7Pn%2BsAF%2BMQ3uV24GmtKp21XtVCIlfB5FVMTvn3lK1IgHudJ9FR%2FdDb%2FuHfuB%2FeDvmtyq3Upwe3wGICuS28vrGnX5vlvrzVCutlEw758NKEqqC6q8kSj2n92S3E2myxrZqlwbzH5sH%2BW%2B%2BC031TYBPVmRTi4Osumyi0XtAI%2Ftjd1RVTks81qBfeSKa2LUlb2pkrDqhfd4cUw6KXEyAY6nQF1%2B9CJhzZv2SxAgCLbMzczxLLKU2XFgbS5m69A0eAyzJlGev5MSajpiAlg2Nxe2a8y0JLeTyX9QUlPOiViRwqB6Ch6HAeQV1ybG5KbrNfiq%2F0oT4UkHHNJ01kvVK33GMfqTg2AcNqlbugN%2B2%2B5Yeer4GnI8J5a%2BdGwiKAOdrqKSiRo0JogABjulEcj5vHCx7VYet0jv9WKtuVcTqTT&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20251109T230306Z&X-Amz-SignedHeaders=host&X-Amz-Expires=1800&X-Amz-Credential=ASIAQ63C33MXBKWOAPDT%2F20251109%2Fus-east-2%2Fs3%2Faws4_request&X-Amz-Signature=96762c880777a2ee1d6c314c74f80caaec48de2b1a1a5fefb0b96acab67eb6c9"
+    }
+}

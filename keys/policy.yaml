@@ -1,0 +1,10 @@
+name: "organizations/413382473775/policies/iam.managed.disableServiceAccountKeyCreation"
+spec:
+  rules:
+    # Rule 1: Enforces the policy for the entire organization
+    - enforce: true
+    # Rule 2: Creates an exception for your 'awssync-477722' project
+    - enforce: false
+      condition:
+        expression: resource.name == "projects/awssync-477722"
+        title: "Allow key creation for AWSSync project"
